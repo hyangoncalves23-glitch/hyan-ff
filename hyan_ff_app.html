@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>HYAN FF</title>
+<style>
+:root{--gold:#39ff14;--bg:#020503;--panel:#07100a;--muted:#9aaba0}
+*{box-sizing:border-box}body{margin:0;background:#020503;color:#edf7ef;font:16px system-ui,Arial,sans-serif}
+header{padding:20px 18px 18px;text-align:center;border-bottom:1px solid #17351d;background:#030704}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--gold);text-shadow:0 0 16px #39ff1466}header p{color:var(--muted);margin:5px 0 0}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#030704;position:sticky;top:0;z-index:2;border-bottom:1px solid #15351b}
+nav button{flex:0 0 auto;background:#0c1710;color:#eee;border:1px solid #1b3823;border-radius:12px;padding:10px 13px;font-weight:700}
+nav button.active{background:var(--gold);color:#041006;border-color:var(--gold);box-shadow:0 0 14px #39ff1455}
+main{max-width:720px;margin:auto;padding:16px}.panel{background:#060d08;border:1px solid #183923;border-radius:20px;padding:17px;margin:0 0 14px;box-shadow:0 0 14px #0b2a1422}
+h1,h2{margin:0 0 10px}h2{font-size:20px;color:var(--gold);letter-spacing:.5px}p{line-height:1.5}.muted{color:var(--muted)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat div{background:#08110a;border:1px solid #183923;border-radius:14px;padding:14px}.stat b{display:block;color:var(--gold);font-size:20px}
+label{display:block;margin:16px 0 6px;font-weight:650}input[type=range]{width:100%;accent-color:var(--gold)}.value{float:right;color:var(--gold)}
+select,input[type=text]{width:100%;padding:12px;background:#0c1710;color:white;border:1px solid #25432d;border-radius:10px}
+.action{background:var(--gold);color:#041006;border:0;border-radius:18px;padding:17px 16px;font-weight:900;letter-spacing:1px;margin-top:12px;width:100%;font-size:17px;box-shadow:0 0 18px #39ff1433}
+.result{padding:14px;background:#0b160e;border:1px solid #17351e;border-radius:12px;margin-top:12px;color:var(--gold);font-weight:700;word-break:break-word}
+.hudscreen{position:relative;width:100%;aspect-ratio:1.75/1;background:linear-gradient(135deg,#25332c,#111d1a 55%,#29342a);border:3px solid #777;border-radius:13px;overflow:hidden;margin-top:14px;box-shadow:inset 0 0 35px #0009}
+.hudscreen:before{content:'ÁREA DE JOGO • EXEMPLO';position:absolute;top:8px;left:10px;font-size:10px;color:#ffffff9c;letter-spacing:1px}
+.hudbtn{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid #fff9;background:#ffffff28;color:#fff;font-size:clamp(9px,2.5vw,12px);font-weight:800;border-radius:50%;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);text-shadow:0 1px 2px #000}
+.hudbtn.fire{background:#d94c3d99;border-color:#ffd2ca;width:17%}.hudbtn.move{width:22%;background:#ffffff18}.hudbtn.small{width:10%}.hudlegend{font-size:12px;color:#bbb;margin-top:10px;line-height:1.5}
+ul{padding-left:20px;line-height:1.8}.tab{display:none}.tab.active{display:block}
+footer{text-align:center;color:#888;padding:12px 18px 30px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">HYAN FF</div><p>Seu espaço de configurações e treino</p></header>
+<nav>
+<button class="active" data-tab="inicio">Início</button><button data-tab="sensibilidade">Sensibilidade</button><button data-tab="hud">HUD</button><button data-tab="nick">Nicks</button><button data-tab="treino">Treino</button><button data-tab="mira">Linha de mira</button>
+</nav>
+<main>
+<section id="inicio" class="tab active">
+<div class="panel"><h1>Bem-vindo ao HYAN FF</h1><p class="muted">Organize suas configurações, escolha um HUD e pratique para melhorar sua jogabilidade.</p></div>
+<div class="stat"><div><b>6</b>ajustes de sensibilidade</div><div><b>2–4</b>dedos no HUD</div></div>
+<div class="panel" style="margin-top:14px"><h2>Comece por aqui</h2><p>Abra Sensibilidade para ajustar os valores, HUD para ver sugestões e Treino para acompanhar sua prática.</p></div>
+</section>
+<section id="sensibilidade" class="tab">
+<div class="panel">
+<h2>GERADOR DE SENSIBILIDADE</h2>
+<p class="muted">Gere uma combinação aleatória para testar no treinamento. Você também pode ajustar os valores manualmente.</p>
+<button class="action" id="generateSensi">⚡ GERAR SENSI</button>
+<div style="display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-size:13px;color:#9aaba0;font-weight:800;letter-spacing:1px"><span>RESULTADO SENSI</span><span>ESCALA 0 A 200</span></div>
+<div id="sensiResults" style="margin-top:12px"></div>
+<div id="sliders" style="margin-top:22px"></div>
+<button class="action" id="reset">RESTAURAR SUGESTÕES</button>
+</div>
+<div class="panel">
+<h2>DPI E BOTÃO DE TIRO</h2>
+<p class="muted">Guia para consultar e ajustar com cuidado. O HYAN FF não consegue mudar a DPI sozinho.</p>
+<div style="background:#0b160e;border:1px solid #1b3a24;border-radius:12px;padding:14px;margin:12px 0">
+<b style="color:#39ff14">Seu aparelho: Samsung Galaxy A03</b>
+<p class="muted" style="margin-bottom:0">Não existe um número mágico de DPI para dar capa. A configuração depende da tela e da sua preferência.</p>
+</div>
+<label for="dpiNote">Anote aqui a largura mínima atual (opcional)</label>
+<input id="dpiNote" type="number" min="1" max="2000" placeholder="Digite o valor que aparece no celular">
+<p class="muted">Antes de mudar qualquer valor, anote o original. Se a tela ficar pequena, estranha ou difícil de usar, volte ao valor original.</p>
+<h3 style="color:#39ff14;margin-bottom:6px">Como encontrar no Android</h3>
+<ol style="line-height:1.8;padding-left:22px">
+<li>Abra as Configurações do celular.</li>
+<li>Entre em Opções do desenvolvedor. Se não aparecer, não precisa ativar agora.</li>
+<li>Procure “Menor largura” ou “Largura mínima”.</li>
+<li>Confira o valor atual e não altere sem saber como restaurá-lo.</li>
+</ol>
+<p class="muted">Essa opção muda o tamanho da interface do Android; não aumenta a potência do celular nem garante mais precisão no Free Fire.</p>
+</div>
+<div class="panel"><h2>BOTÃO DE TIRO</h2>
+<p class="muted">Ajuste o tamanho dentro das configurações de HUD do próprio Free Fire. Teste pequenas mudanças no treinamento e mantenha o que ficar confortável.</p>
+</div>
+</section>
+<section id="hud" class="tab">
+<div class="panel"><h2>HUD visual</h2><p class="muted">Escolha quantos dedos você usa para ver uma sugestão de posição dos botões.</p><label for="fingers">Quantidade de dedos</label><select id="fingers"><option value="2">2 dedos</option><option value="3" selected>3 dedos</option><option value="4">4 dedos</option></select><div class="hudscreen" id="hudscreen"></div><div class="result" id="hudresult"></div><p class="hudlegend">Esquema ilustrativo para você montar manualmente no editor de HUD do Free Fire. As posições são sugestões e podem ser ajustadas.</p></div>
+</section>
+<section id="nick" class="tab">
+<div class="panel"><h2>Gerador de nick</h2><label for="base">Seu nome ou apelido</label><input id="base" type="text" maxlength="14" value="HYAN" placeholder="Digite seu nick"><button class="action" id="generate">Gerar nicks</button><div id="nicks"></div></div>
+</section>
+<section id="treino" class="tab">
+<div class="panel"><h2>Rotina de treino</h2><p class="muted">Marque as atividades quando terminar.</p>
+<label><input type="checkbox"> Aquecer no campo de treinamento</label>
+<label><input type="checkbox"> Praticar movimentação</label>
+<label><input type="checkbox"> Treinar mira em alvos</label>
+<label><input type="checkbox"> Jogar algumas partidas e avaliar o que melhorar</label>
+</div>
+</section>
+<section id="mira" class="tab">
+<div class="panel">
+<h2>LINHA DE MIRA</h2>
+<p class="muted">Personalize uma referência visual para treinar o alinhamento no centro da tela. Ela aparece somente nesta página do HYAN FF, não dentro do Free Fire.</p>
+<label for="crossColor">Cor da mira</label>
+<select id="crossColor"><option value="#39ff14">Verde neon</option><option value="#ffffff">Branco</option><option value="#ff3333">Vermelho</option><option value="#35b7ff">Azul</option><option value="#ffe14a">Amarelo</option></select>
+<label for="crossSize">Tamanho da linha <span class="value" id="crossSizeValue">28</span></label>
+<input id="crossSize" type="range" min="8" max="60" value="28">
+<label for="crossThickness">Espessura <span class="value" id="crossThicknessValue">2</span></label>
+<input id="crossThickness" type="range" min="1" max="6" value="2">
+<div style="height:210px;background:#111;border:1px solid #304035;border-radius:14px;margin-top:18px;display:grid;place-items:center;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:22px 22px"></div>
+<div id="crosshair" style="width:28px;height:28px;position:relative;z-index:1">
+<span id="crossH" style="position:absolute;width:100%;height:2px;left:0;top:calc(50% - 1px);background:#39ff14"></span>
+<span id="crossV" style="position:absolute;height:100%;width:2px;top:0;left:calc(50% - 1px);background:#39ff14"></span>
+<span id="crossDot" style="position:absolute;width:4px;height:4px;border-radius:50%;left:calc(50% - 2px);top:calc(50% - 2px);background:#39ff14"></span>
+</div></div>
+<p class="muted" style="font-size:12px">Prévia ilustrativa. Para uma mira visível no jogo, use apenas opções permitidas pelo próprio Free Fire e pelo aparelho.</p>
+</div></section></main>
+<footer>HYAN FF • Ferramenta independente de configurações e treino. Não oferece hacks, aimbot ou alteração dos arquivos do jogo.</footer>
+<script>
+const defaults={'Geral':143,'Ponto vermelho':177,'Mira 2x':144,'Mira 4x':174,'Mira AWM':155,'Olhadinha':120};
+const sliders=document.getElementById('sliders');
+function currentValues(){let out={};Object.entries(defaults).forEach(([name,def])=>{let saved=localStorage.getItem('hyan_'+name);out[name]=saved===null?def:Number(saved)});return out}
+function drawSensi(){let vals=currentValues();document.getElementById('sensiResults').innerHTML=Object.entries(vals).map(([name,val])=>`<div style="display:grid;grid-template-columns:1fr 1.35fr 38px;gap:10px;align-items:center;margin:18px 0"><span style="font-size:14px">${name.replace('Mira ','')}</span><span style="height:11px;background:#10251a;border-radius:20px;overflow:hidden"><span style="display:block;width:${val/2}%;height:100%;background:#39ff14;border-radius:20px;box-shadow:0 0 8px #39ff1488"></span></span><b style="text-align:right;color:#effff0">${val}</b></div>`).join('')}
+function renderSliders(){sliders.innerHTML='';Object.entries(defaults).forEach(([name,def])=>{let saved=localStorage.getItem('hyan_'+name);let val=saved===null?def:Number(saved);let wrap=document.createElement('div');let id='s'+name.replace(/\\W/g,'');wrap.innerHTML=`<label for="${id}">${name}<span class="value" id="${id}v">${val}</span></label><input id="${id}" type="range" min="0" max="200" value="${val}">`;sliders.appendChild(wrap);let input=wrap.querySelector('input');input.addEventListener('input',()=>{document.getElementById(id+'v').textContent=input.value;localStorage.setItem('hyan_'+name,input.value);drawSensi()});});drawSensi()}
+renderSliders();
+document.getElementById('generateSensi').onclick=()=>{Object.keys(defaults).forEach(k=>localStorage.setItem('hyan_'+k,Math.floor(60+Math.random()*141)));renderSliders()};
+document.getElementById('reset').onclick=()=>{Object.keys(defaults).forEach(k=>localStorage.removeItem('hyan_'+k));renderSliders()};
+function updateHud(){let n=document.getElementById('fingers').value;let layouts={
+'2':[{x:17,y:73,t:'MOV',c:'move'},{x:84,y:68,t:'ATIRAR',c:'fire'},{x:88,y:34,t:'PULAR',c:'small'},{x:72,y:82,t:'AGACHAR',c:'small'},{x:91,y:83,t:'DEITAR',c:'small'},{x:76,y:25,t:'MIRA',c:'small'}],
+'3':[{x:17,y:73,t:'MOV',c:'move'},{x:18,y:20,t:'ATIRAR',c:'fire'},{x:84,y:68,t:'ATIRAR',c:'fire'},{x:88,y:34,t:'PULAR',c:'small'},{x:72,y:82,t:'AGACHAR',c:'small'},{x:91,y:83,t:'DEITAR',c:'small'},{x:76,y:25,t:'MIRA',c:'small'}],
+'4':[{x:17,y:73,t:'MOV',c:'move'},{x:18,y:20,t:'ATIRAR',c:'fire'},{x:82,y:20,t:'MIRA',c:'fire'},{x:84,y:68,t:'ATIRAR',c:'fire'},{x:88,y:39,t:'PULAR',c:'small'},{x:72,y:82,t:'AGACHAR',c:'small'},{x:91,y:83,t:'DEITAR',c:'small'}]};let screen=document.getElementById('hudscreen');screen.innerHTML=layouts[n].map(b=>`<div class="hudbtn ${b.c}" style="left:${b.x}%;top:${b.y}%">${b.t}</div>`).join('');let texts={'2':'2 dedos: os polegares controlam movimento, câmera e ações.','3':'3 dedos: indicador esquerdo para atirar; polegares para movimento e câmera.','4':'4 dedos: indicadores cuidam dos botões superiores; polegares controlam movimento e câmera.'};document.getElementById('hudresult').textContent=texts[n]}
+document.getElementById('fingers').onchange=updateHud;updateHud();
+document.getElementById('generate').onclick=()=>{let b=(document.getElementById('base').value.trim()||'HYAN').replace(/\s+/g,'');let styles=[`亗${b}亗`,`么${b}ツ`,`『${b}』`,`乂${b}乂`,`★${b}★`,`ᎻᎽᎪΝ•${b}`];document.getElementById('nicks').innerHTML=styles.map(x=>`<div class="result">${x}</div>`).join('')};
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active')});
+
+
+const crossColor=document.getElementById('crossColor');
+const crossSize=document.getElementById('crossSize');
+const crossThickness=document.getElementById('crossThickness');
+function updateCrosshair(){
+ const color=crossColor.value, size=Number(crossSize.value), thick=Number(crossThickness.value);
+ const h=document.getElementById('crossH'), v=document.getElementById('crossV'), dot=document.getElementById('crossDot'), box=document.getElementById('crosshair');
+ box.style.width=size+'px'; box.style.height=size+'px';
+ h.style.height=thick+'px'; h.style.top='calc(50% - '+(thick/2)+'px)'; h.style.background=color;
+ v.style.width=thick+'px'; v.style.left='calc(50% - '+(thick/2)+'px)'; v.style.background=color;
+ dot.style.background=color; dot.style.width=Math.max(3,thick*2)+'px'; dot.style.height=Math.max(3,thick*2)+'px';
+ dot.style.left='calc(50% - '+Math.max(1,thick)+'px)'; dot.style.top='calc(50% - '+Math.max(1,thick)+'px)';
+ document.getElementById('crossSizeValue').textContent=size;
+ document.getElementById('crossThicknessValue').textContent=thick;
+}
+crossColor.addEventListener('change',updateCrosshair);
+crossSize.addEventListener('input',updateCrosshair);
+crossThickness.addEventListener('input',updateCrosshair);
+updateCrosshair();
+</script>
+</body></html>
